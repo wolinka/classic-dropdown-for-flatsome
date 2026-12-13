@@ -29,16 +29,22 @@
     left: 100%;
 }
 
-/* Hover behaviors */
+/* Open on hover, on keyboard focus anywhere inside the item, and after a first
+   tap on a touch screen (.touch-opened is set by the script) */
 .flatsome-classic-dropdown.has-classic-dropdown:hover > ul.sub-menu,
-.flatsome-classic-dropdown ul.sub-menu > li.has-classic-dropdown:hover > ul.sub-menu {
+.flatsome-classic-dropdown.has-classic-dropdown:focus-within > ul.sub-menu,
+.flatsome-classic-dropdown.has-classic-dropdown.touch-opened > ul.sub-menu,
+.flatsome-classic-dropdown ul.sub-menu > li.has-classic-dropdown:hover > ul.sub-menu,
+.flatsome-classic-dropdown ul.sub-menu > li.has-classic-dropdown:focus-within > ul.sub-menu,
+.flatsome-classic-dropdown ul.sub-menu > li.has-classic-dropdown.touch-opened > ul.sub-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-/* If screen overflows to the right, flow submenus left via JS utility class */
-.flatsome-classic-dropdown ul.sub-menu.flow-left {
+/* If screen overflows to the right, flow submenus left via JS utility class.
+   The selector must outweigh the "left: 100%" rule above. */
+.flatsome-classic-dropdown ul.sub-menu ul.sub-menu.flow-left {
     left: auto;
     right: 100%;
 }

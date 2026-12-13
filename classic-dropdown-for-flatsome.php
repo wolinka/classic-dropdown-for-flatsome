@@ -37,9 +37,11 @@ class Classic_Dropdown_For_Flatsome {
 	 * Initialize plugin
 	 */
 	public function init() {
-		// Check if Flatsome (or a child theme of it) is active.
-		$theme = wp_get_theme();
-		if ( 'Flatsome' !== $theme->name && 'Flatsome' !== $theme->parent_theme ) {
+		// Check if Flatsome (or a child theme of it) is active: by the theme
+		// folder, or by the theme name in case the folder was renamed.
+		$theme       = wp_get_theme();
+		$is_flatsome = 'flatsome' === get_template() || 'Flatsome' === $theme->name || 'Flatsome' === $theme->parent_theme;
+		if ( ! $is_flatsome ) {
 			add_action( 'admin_notices', array( $this, 'flatsome_missing_notice' ) );
 			return;
 		}
@@ -72,11 +74,16 @@ class Classic_Dropdown_For_Flatsome {
 	}
 
 	/**
-	 * Admin notice if Flatsome is not active. Shown only to users who can do
-	 * something about it.
+	 * Admin notice if Flatsome is not active. Shown only on the Plugins and
+	 * Themes screens, and only to users who can do something about it.
 	 */
 	public function flatsome_missing_notice() {
 		if ( ! current_user_can( 'switch_themes' ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->id, array( 'plugins', 'themes' ), true ) ) {
 			return;
 		}
 		?>
@@ -93,6 +100,11 @@ class Classic_Dropdown_For_Flatsome {
 	 * Enqueue Assets
 	 */
 	public function enqueue_assets() {
+		// Nothing to style or script while the classic dropdown is switched off.
+		if ( ! get_theme_mod( 'classic_dropdown_for_flatsome_enabled', true ) ) {
+			return;
+		}
+
 		wp_enqueue_style(
 			'classic-dropdown-for-flatsome',
 			CLASSIC_DROPDOWN_FOR_FLATSOME_URL . 'assets/css/classic-dropdown.css',
@@ -135,12 +147,14 @@ class Classic_Dropdown_For_Flatsome {
 			return $args;
 		}
 
-		// DO NOT override Flatsome's native mobile/accordion menu walkers!
-		if ( isset( $args['walker'] ) && is_a( $args['walker'], 'FlatsomeNavSidebar' ) ) {
+		// Only replace Flatsome's own header dropdown walker. Menus printed by
+		// widgets, other plugins or Flatsome's mobile/accordion walker
+		// (FlatsomeNavSidebar) are left untouched.
+		if ( ! isset( $args['walker'] ) || ! $args['walker'] instanceof FlatsomeNavDropdown ) {
 			return $args;
 		}
 
-		// Also skip if theme location explicitly contains 'mobile' or 'vertical'.
+		// The vertical menu uses the same walker; skip it (and any mobile location).
 		if ( isset( $args['theme_location'] ) && ( strpos( $args['theme_location'], 'mobile' ) !== false || strpos( $args['theme_location'], 'vertical' ) !== false ) ) {
 			return $args;
 		}
@@ -191,7 +205,7 @@ class Classic_Dropdown_For_Flatsome {
 			return $length;
 		}
 
-		if ( is_numeric( $length ) && $length >= 0 ) {
+		if ( preg_match( '/^\d+(?:\.\d+)?$/', $length ) ) {
 			return $length . 'px';
 		}
 
