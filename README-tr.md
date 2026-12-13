@@ -1,6 +1,6 @@
 [🇹🇷 Türkçe (Turkish)](README-tr.md) | [🇬🇧 English](README.md)
 
-# Flatsome Classic Dropdown Plugin
+# Classic Dropdown for Flatsome
 
 Flatsome temasının karmaşık "mega menü" yapısını, kullanıma hazır, temiz ve klasik çok seviyeli (multi-level) bir açılır menüyle (dropdown) değiştiren hafif bir WordPress eklentisi.
 
@@ -15,13 +15,13 @@ Flatsome temasının karmaşık "mega menü" yapısını, kullanıma hazır, tem
 ## ⚙️ Kurulum 
 
 1. Bu repoyu bilgisayarınıza indirin veya klonlayın (`git clone`).
-2. `flatsome-dropdown` klasörünü WordPress kurulumunuzun dizininde yer alan `/wp-content/plugins/` klasörüne yükleyin.
+2. Klasörü WordPress kurulumunuzdaki `/wp-content/plugins/` dizinine `classic-dropdown-for-flatsome` adıyla yükleyin.
 3. WordPress panelindeki **Eklentiler** (Plugins) menüsünden eklentiyi "Etkinleştir"in.
 4. *(İsteğe bağlı ancak tavsiye)* **Görünüm > Özelleştir > Header > Dropdown Style** yolunu izleyerek renk, gölgelendirme ve "Dropdown Width" (genişlik) değerlerinizi belirleyin!
 
 ## 🔧 Nasıl Çalışıyor?
 
-Eklenti aktifleştiğinde, Flatsome'ın masaüstü Header menülerindeki varsayılan HTML düzenleyiciyi (`FlatsomeNavDropdown` Walker) yakalayarak kendi oluşturduğu `Flatsome_Dropdown_Walker` yapısı ile değiştirir. Flatsome'ın devasa sütun odaklı menü listesini standart bir `<ul class="sub-menu">` HTML listesine dönüştürür ve eski CSS'i ezerek yerine güzel animasyonlu klasik CSS yapısını entegre eder.
+Eklenti aktifleştiğinde, Flatsome'ın masaüstü Header menülerindeki varsayılan HTML düzenleyiciyi (`FlatsomeNavDropdown` Walker) yakalayarak kendi oluşturduğu `Classic_Dropdown_For_Flatsome_Walker` yapısı ile değiştirir. Flatsome'ın devasa sütun odaklı menü listesini standart bir `<ul class="sub-menu">` HTML listesine dönüştürür ve eski CSS'i ezerek yerine güzel animasyonlu klasik CSS yapısını entegre eder.
 
 Üzerine geldiğinizde, alt menüler de otomatik olarak ana kapsayıcıların çerçeve dışına (sağa) taşacak şekilde konumlandırılır. Mobil cihazlar (max-width algılandığında) bu yapıyı göz ardı eder ve native Flatsome kurgusuna geçer.
 
@@ -30,6 +30,10 @@ Eklenti dışarıdan sızıntılara (XSS vs.) ve CSS manipülasyonlarına karş�
 - CSS oluşturucu esnasında Customizer çıktılarının tamamına yönelik `absint` veya `esc_attr` parametreleri uygulanır.
 - Açık/Koyu RGBA geçişlerinin doğru sağlanabilmesi için manuel "RGB/HEX Regex String Filter" mekanizması mevcuttur.
 - Oluşturulan menü metinleri ekrana basılmadan evvel, herhangi bir dış scripti engellemek üzere HTML olarak `wp_kses_post()` kontrolünden geçirilir.
+
+## ℹ️ Flatsome hakkında
+
+Bu eklenti, UX-Themes'in ücretli [Flatsome](https://flatsome.uxthemes.com/) teması için bir eklentidir; çalışması için Flatsome'ın etkin tema olması gerekir. Bağımsız bir projedir, UX-Themes ile bir bağlantısı veya onun onayı yoktur.
 
 ## 🤝 Katkıda Bulunun
 

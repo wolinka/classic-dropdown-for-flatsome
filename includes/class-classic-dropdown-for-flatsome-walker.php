@@ -1,13 +1,16 @@
 <?php
 /**
- * Custom Walker for Flatsome Dropdown
+ * Menu walker that outputs a plain nested <ul class="sub-menu"> structure
+ * instead of Flatsome's mega menu markup.
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
+defined( 'ABSPATH' ) || exit;
 
-class Flatsome_Dropdown_Walker extends Walker_Nav_Menu {
+// The hooks fired in this class are WordPress core's own nav menu hooks, fired the
+// same way Walker_Nav_Menu does so other plugins keep working. They are not ours.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+
+class Classic_Dropdown_For_Flatsome_Walker extends Walker_Nav_Menu {
 
 	/**
 	 * Starts the list before the elements are added.
@@ -68,7 +71,7 @@ class Flatsome_Dropdown_Walker extends Walker_Nav_Menu {
 		}
 
 		// If it has children, add has-children class
-		if ( in_array( 'menu-item-has-children', $classes ) ) {
+		if ( in_array( 'menu-item-has-children', $classes, true ) ) {
 			$classes[] = 'has-classic-dropdown';
 		}
 
@@ -107,7 +110,7 @@ class Flatsome_Dropdown_Walker extends Walker_Nav_Menu {
 		$title = wp_kses_post( $title );
 
 		// Append arrow if it has children
-		if ( in_array( 'menu-item-has-children', $classes ) ) {
+		if ( in_array( 'menu-item-has-children', $classes, true ) ) {
 			// Flatsome styling usually uses .icon-angle-down for first level and .icon-angle-right for deeper
 			$icon = ( $depth === 0 ) ? '<i class="icon-angle-down"></i>' : '<i class="icon-angle-right"></i>';
 			$title .= ' ' . $icon;
@@ -122,3 +125,5 @@ class Flatsome_Dropdown_Walker extends Walker_Nav_Menu {
 		$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );
 	}
 }
+
+// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound

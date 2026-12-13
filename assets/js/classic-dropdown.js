@@ -1,5 +1,5 @@
 /**
- * Flatsome Dropdown Plugin JS
+ * Classic Dropdown for Flatsome
  */
 (function($) {
     'use strict';
